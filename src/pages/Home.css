@@ -1,0 +1,261 @@
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Hero Check-in Card */
+.hero-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hero-date {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.hero-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-top: 8px;
+}
+
+.checkin-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.2s ease;
+}
+
+.checkin-btn.completed {
+  background: var(--gold-gradient);
+  color: #05070d;
+  box-shadow: var(--gold-glow);
+}
+
+.checkin-btn:active {
+  transform: scale(0.98);
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 12px;
+}
+
+.stat-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.stat-sub {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.icon-blue {
+  color: var(--blue-bright);
+}
+
+.icon-gold {
+  color: var(--gold-bright);
+}
+
+/* Weekly Tracker Section */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.section-hint {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* Progress Bar */
+.progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--blue-gradient);
+  box-shadow: var(--blue-glow);
+  transition: width 0.3s ease;
+}
+
+.progress-fill.full {
+  background: var(--gold-gradient);
+  box-shadow: var(--gold-glow);
+}
+
+/* Mon–Fri Day Pills */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.day-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 6px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.day-pill:not(:disabled):hover {
+  transform: translateY(-2px);
+  border-color: var(--blue-bright);
+  background: rgba(0, 212, 255, 0.08);
+}
+
+.day-pill.today {
+  border-color: var(--blue-bright);
+  box-shadow: var(--blue-glow);
+}
+
+.day-pill.done {
+  background: rgba(245, 197, 66, 0.12);
+  border-color: var(--border-gold);
+  box-shadow: var(--gold-glow);
+}
+
+.day-pill.future {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.day-short {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.day-pill.done .day-short {
+  color: var(--gold-bright);
+}
+
+.day-num {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+/* Quick Navigation Row */
+.quick-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.quick-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.quick-link-card:hover {
+  border-color: var(--blue-bright);
+  transform: translateY(-2px);
+}
+
+.quick-link-sub {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* Desktop & Tablet Enhancements */
+@media (min-width: 768px) {
+  .hero-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px;
+  }
+
+  .checkin-btn {
+    width: auto;
+    min-width: 230px;
+  }
+
+  .stats-grid {
+    gap: 16px;
+  }
+
+  .stat-card {
+    padding: 18px 20px;
+  }
+
+  .stat-value {
+    font-size: 2rem;
+  }
+
+  .week-grid {
+    gap: 14px;
+  }
+
+  .day-pill {
+    padding: 16px 10px;
+  }
+
+  .quick-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

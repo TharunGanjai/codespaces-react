@@ -1,0 +1,118 @@
+.navbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(5, 7, 13, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-color);
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.7);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.navbar-inner {
+  max-width: var(--max-width);
+  height: var(--nav-height);
+  margin: 0 auto;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hide desktop brand logo on mobile bottom bar */
+.navbar-brand {
+  display: none;
+}
+
+.navbar-links {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-item:hover {
+  color: var(--text-primary);
+}
+
+/* Active state: bright electric blue + subtle gold top line */
+.nav-item.active {
+  color: var(--blue-bright);
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(245, 197, 66, 0.55), var(--blue-glow);
+}
+
+.nav-item.active .nav-icon {
+  filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.7));
+}
+
+/* Desktop & Tablet: switch to glossy Top Header Bar */
+@media (min-width: 768px) {
+  .navbar {
+    top: 0;
+    bottom: auto;
+    border-top: none;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+    padding-bottom: 0;
+  }
+
+  .navbar-inner {
+    padding: 0 24px;
+    justify-content: space-between;
+  }
+
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--blue-gradient);
+    color: #030712;
+    border: 1px solid var(--border-gold);
+    box-shadow: var(--blue-glow);
+  }
+
+  .navbar-links {
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-item {
+    flex-direction: row;
+    gap: 8px;
+    padding: 9px 16px;
+    font-size: 0.9rem;
+  }
+}

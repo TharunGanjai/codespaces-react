@@ -1,0 +1,537 @@
+.plan-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Day Switcher (Mon–Fri) */
+.day-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.day-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.day-tab:hover {
+  color: var(--text-primary);
+  border-color: var(--blue-bright);
+}
+
+.day-tab.active {
+  color: #030712;
+  background: var(--blue-gradient);
+  border-color: transparent;
+  box-shadow: var(--blue-glow);
+}
+
+.day-tab-short {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.day-tab-date {
+  font-size: 0.7rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.day-tab-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+}
+
+.day-tab.active .day-tab-dot {
+  background: #030712;
+}
+
+/* Workout Header Card */
+.workout-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.workout-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.workout-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin-top: 8px;
+  line-height: 1.2;
+}
+
+.workout-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--blue-bright);
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+}
+
+.workout-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.reset-checks-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.reset-checks-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--blue-bright);
+}
+
+/* Phase Labels (Step 1, Step 2, Step 3) */
+.phase-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.phase-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.phase-step {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: var(--gold-bright);
+  background: rgba(245, 197, 66, 0.12);
+  border: 1px solid var(--border-gold);
+}
+
+/* Warm-Up Checklist */
+.warmup-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.warmup-item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.warmup-item:hover {
+  border-color: var(--blue-bright);
+}
+
+.warmup-item.done {
+  background: rgba(245, 197, 66, 0.08);
+  border-color: var(--border-gold);
+}
+
+.warmup-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.warmup-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.warmup-item.done .warmup-name {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.warmup-duration {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--blue-bright);
+  flex-shrink: 0;
+}
+
+.warmup-detail {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+/* Exercise Cards */
+.exercise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.exercise-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.exercise-card.done {
+  border-color: var(--border-gold);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), var(--gold-glow);
+}
+
+.exercise-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.exercise-title-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.exercise-num {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: var(--blue-bright);
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.exercise-card.done .exercise-num {
+  color: #030712;
+  background: var(--gold-gradient);
+  border-color: transparent;
+}
+
+.exercise-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.ex-muscle-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  background: rgba(245, 197, 66, 0.12);
+  border: 1px solid var(--border-gold);
+}
+
+.ex-equip-tag {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.exercise-name {
+  font-size: 1.06rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.exercise-card.done .exercise-name {
+  color: var(--gold-bright);
+}
+
+.check-toggle-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  transition: all 0.15s ease;
+}
+
+.check-toggle-btn:hover {
+  border-color: var(--blue-bright);
+  background: rgba(0, 212, 255, 0.1);
+}
+
+.check-toggle-btn.done {
+  color: #030712;
+  background: var(--gold-gradient);
+  border-color: transparent;
+  box-shadow: var(--gold-glow);
+}
+
+/* Prescription Strip (Sets / Reps / Rest / Weight) */
+.ex-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.ex-stat-box {
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(5, 7, 13, 0.6);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ex-stat-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.ex-stat-val {
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.weight-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.weight-input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.35);
+  color: var(--blue-bright);
+  font-size: 0.92rem;
+  font-weight: 800;
+  outline: none;
+  padding: 0 2px;
+}
+
+.weight-input:focus {
+  border-bottom-color: var(--gold-bright);
+}
+
+.weight-unit {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+.exercise-cue {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(0, 212, 255, 0.05);
+  border-left: 3px solid var(--blue-bright);
+}
+
+/* Action Buttons inside Exercise Card */
+.ex-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ex-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--blue-bright);
+  background: rgba(0, 212, 255, 0.08);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  transition: all 0.15s ease;
+}
+
+.ex-action-btn:hover {
+  background: rgba(0, 212, 255, 0.16);
+  border-color: var(--blue-bright);
+}
+
+.ex-action-btn.video-open {
+  color: var(--gold-bright);
+  background: rgba(245, 197, 66, 0.12);
+  border-color: var(--border-gold);
+}
+
+/* Inline Video Box */
+.ex-video-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.ex-video-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.ex-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #030712;
+  border: 1px solid var(--border-gold);
+}
+
+.ex-video-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Cool-Down Card */
+.cooldown-list {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #e2e8f0;
+}
+
+/* Complete Workout Footer Card */
+.complete-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.complete-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.complete-btn.done {
+  background: var(--gold-gradient);
+  color: #05070d;
+  box-shadow: var(--gold-glow);
+}
+
+.complete-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Upcoming Day Preview Card (Tue–Fri until built) */
+.coming-card {
+  text-align: center;
+  padding: 36px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.coming-sub {
+  max-width: 460px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 768px) {
+  .complete-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 24px;
+  }
+
+  .complete-btn {
+    width: auto;
+    min-width: 250px;
+  }
+}

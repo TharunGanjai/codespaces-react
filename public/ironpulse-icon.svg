@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1222" />
+      <stop offset="100%" stop-color="#05070d" />
+    </linearGradient>
+    <linearGradient id="blueGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00d4ff" />
+      <stop offset="100%" stop-color="#0077ff" />
+    </linearGradient>
+    <linearGradient id="goldGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd86b" />
+      <stop offset="100%" stop-color="#f5c542" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="url(#blueGlow)" stroke-width="10" opacity="0.7" />
+  
+  <rect x="96" y="180" width="38" height="152" rx="14" fill="url(#blueGlow)" />
+  <rect x="144" y="148" width="44" height="216" rx="16" fill="url(#goldGlow)" />
+  <rect x="188" y="236" width="136" height="40" rx="12" fill="url(#blueGlow)" />
+  <rect x="324" y="148" width="44" height="216" rx="16" fill="url(#goldGlow)" />
+  <rect x="378" y="180" width="38" height="152" rx="14" fill="url(#blueGlow)" />
+</svg>

@@ -1,0 +1,134 @@
+:root {
+  /* Core Surfaces (Glossy Black & Midnight) */
+  --bg-main: #05070d;
+  --bg-glow: radial-gradient(circle at top right, rgba(0, 140, 255, 0.16), transparent 45%),
+             radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.08), transparent 45%);
+  --bg-surface: linear-gradient(145deg, rgba(20, 29, 48, 0.85), rgba(8, 12, 22, 0.92));
+  --bg-surface-hover: linear-gradient(145deg, rgba(26, 39, 66, 0.9), rgba(11, 17, 30, 0.96));
+
+  /* Borders & Gloss Highlights */
+  --border-color: rgba(56, 189, 248, 0.18);
+  --border-gloss: rgba(255, 255, 255, 0.12);
+  --border-gold: rgba(245, 197, 66, 0.45);
+
+  /* Typography */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+
+  /* Bright Electric Blue */
+  --blue-bright: #00d4ff;
+  --blue-core: #2563eb;
+  --blue-gradient: linear-gradient(135deg, #00d4ff 0%, #2563eb 100%);
+  --blue-glow: 0 0 18px rgba(0, 212, 255, 0.35);
+
+  /* Gold Finishing */
+  --gold-bright: #f5c542;
+  --gold-deep: #b8860b;
+  --gold-gradient: linear-gradient(135deg, #fde08d 0%, #d4af37 55%, #b8860b 100%);
+  --gold-glow: 0 0 14px rgba(245, 197, 66, 0.28);
+
+  /* Layout */
+  --nav-height: 68px;
+  --max-width: 1100px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: var(--bg-main);
+  background-image: var(--bg-glow);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+/* Mobile-first main content area (leaves space for bottom nav) */
+.app-main {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 20px 16px calc(var(--nav-height) + 28px + env(safe-area-inset-bottom));
+}
+
+/* Glossy Glass Card */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-top: 1px solid var(--border-gloss);
+  border-radius: 18px;
+  padding: 18px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+/* Gold Accent Card (for featured/completed/streak cards) */
+.card-gold {
+  border-color: var(--border-gold);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), var(--gold-glow);
+}
+
+/* Bright Blue Glossy Primary Button */
+.btn-primary {
+  background: var(--blue-gradient);
+  color: #030712;
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: 12px;
+  box-shadow: var(--blue-glow);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+/* Gold Finishing Text & Badge */
+.text-gold {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.badge-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  background: rgba(245, 197, 66, 0.12);
+  border: 1px solid var(--border-gold);
+}
+
+/* Desktop & tablet layout (switches space to top nav) */
+@media (min-width: 768px) {
+  .app-main {
+    padding: calc(var(--nav-height) + 28px) 24px 40px;
+  }
+}
